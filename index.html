@@ -155,7 +155,15 @@ a{color:inherit}
 .pill{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:24px;padding:8px 22px 10px;border-radius:99px;border:1.5px solid var(--ink)}
 .pill:nth-child(1){background:var(--ink);color:var(--bg)}.pill:nth-child(2){background:var(--rose);border-color:var(--rose);color:var(--cafe)}
 .pill:nth-child(3){background:var(--wine);border-color:var(--wine);color:#fff}.pill:nth-child(4){background:var(--nude);border-color:var(--nude);color:var(--cafe)}
+.aboutr{display:flex;flex-direction:column;gap:20px}
+.me{position:relative;margin:0}
+.me img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:20px;box-shadow:0 20px 44px rgba(29,21,19,.18)}
+.me::before{content:"";position:absolute;inset:-10px 10px 10px -10px;border:1.5px solid var(--rose);border-radius:24px;z-index:0}
+.me img,.me figcaption{z-index:1}.me img{position:relative}
+.me figcaption{position:absolute;left:18px;bottom:18px;background:var(--cream);color:var(--cafe);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;box-shadow:0 8px 20px rgba(29,21,19,.15)}
+.me figcaption em{color:var(--wine);font-size:17px}
 .side{background:var(--bg2);border-radius:20px;padding:30px}
+@media(max-width:860px){.me{max-width:420px}}
 .side h3{font-family:"Bricolage Grotesque",sans-serif;font-size:20px;font-weight:700;margin-bottom:6px}
 .side ul{list-style:none}
 .side li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -174,10 +182,13 @@ a{color:inherit}
     <p class="b">Acredito que uma boa comunicação não nasce da necessidade de aparecer, mas da capacidade de transmitir algo que faça sentido para quem está do outro lado.</p>
     <div class="pills"><span class="pill">estratégia</span><span class="pill">copy que conecta</span><span class="pill">design com identidade</span><span class="pill">vídeo que retém</span></div>
   </div>
+  <div class="aboutr">
+  <figure class="me"><img src="img/fernanda.jpg" alt="Fernanda Coutinho, social media e designer" loading="lazy"><figcaption>Fernanda Coutinho · <em>desde 2017</em></figcaption></figure>
   <aside class="side" style="background:var(--bg)">
     <h3>Com quem já trabalhei</h3>
     <ul id="clients"></ul>
   </aside>
+  </div>
 </div></section>
 
 <style>
