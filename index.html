@@ -298,6 +298,16 @@ dialog.case::backdrop{background:rgba(29,21,19,.6)}
 .carr p{color:var(--mut);font-size:14.5px;margin:4px 0 14px}
 .carr .row{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .carr .row img{flex:0 0 min(230px,60vw);scroll-snap-align:start;border-radius:6px;cursor:zoom-in;aspect-ratio:4/5;object-fit:cover}
+.webg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.brw{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px rgba(29,21,19,.16)}
+.brw img{width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;cursor:zoom-in}
+.bbar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#EFE7E1;border-bottom:1px solid var(--line)}
+.bbar i{width:9px;height:9px;border-radius:50%;background:#D1B3A2}.bbar i:first-child{background:#DD9F91}
+.bbar span{margin-left:10px;flex:1;max-width:280px;background:#fff;border-radius:99px;padding:3px 12px;font-size:12px;color:#76655F}
+.mobs{display:flex;gap:14px}.mobs .phone{width:170px}.mobs .phone img{cursor:zoom-in}
+.webrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.wlink{display:inline-block;margin-top:8px;font-weight:600;color:var(--wine-t)}
+@media(max-width:860px){.webg{grid-template-columns:1fr}.mobs .phone{width:46%}.webrow{grid-template-columns:1fr}}
 .rshots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .rshots img{width:100%;aspect-ratio:415/900;object-fit:cover;border-radius:16px;border:1px solid var(--line);box-shadow:0 14px 30px rgba(29,21,19,.14);cursor:zoom-in}
 .rshots figcaption{font-size:14px;font-weight:600;margin-top:10px}.rshots figcaption small{display:block;font-weight:400;color:var(--mut)}
@@ -369,8 +379,8 @@ const P=[
  trab:'Transformamos informações técnicas e institucionais em conteúdos relevantes e acessíveis, valorizando os benefícios da associação e aproximando o sindicato dos empresários do setor.',
  per:'11/09 → 10/12',stats:[['45.192','visualizações','no período'],['10.592','visualizações','nos últimos 30 dias'],['1.603','seguidores','+2,9% no período'],['+43','seguidores líquidos','novos empresários do setor']],
  vt:'Edição de <em>vídeos.</em>',vx:'Animações com personagem em IA, cobertura de eventos e vídeos explicativos que aproximam o sindicato do dia a dia da gráfica.',
- vids:[['sind4','Sua gráfica não está sozinha','Motion institucional'],['sind5','Sua gráfica não precisa…','Motion com roteiro'],['sind3','Funciona a associação','Animação com IA'],['sind2','A maior feira','Cobertura de evento'],['sind1','Antes de investir','Vídeo explicativo']],
- carr:[['Se tudo está ficando digital, por que grandes marcas continuam investindo em impressos?','Carrossel educativo · 8 lâminas',rng('sind_imp',8)],['Como seriam os classificados de emprego da indústria gráfica em 2030?','Carrossel criativo · 5 lâminas',rng('sind_cla',5)],['5 indicadores que toda gráfica deveria acompanhar','Carrossel educativo · 6 lâminas',rng('sind_ind',6)],['O que o Sindigraf-DF faz quando você não está vendo?','Carrossel institucional · 6 lâminas',rng('sind_faz',6)]],
+ vids:[['sind3','Funciona a associação','Animação com IA'],['sind2','A maior feira','Cobertura de evento'],['sind1','Antes de investir','Vídeo explicativo']],
+ web:{url:'https://sindigrafdf.com.br/',label:'sindigrafdf.com.br',desk:['sind_web_0','sind_web_1','sind_web_2','sind_web_3'],mob:['sind_web_m0','sind_web_m1']},
  gt:'Institucional, mas <em>nada</em> burocrático.',gx:'Vermelho da marca, imagens do universo gráfico e manchetes provocativas que falam a língua do empresário.',gal:rng('sind_des',8),
  q:'Que conteúdo relevante! Que qualidade de informação! Está extremamente resumido em assuntos que são tratados em dias de curso.',qb:'Diretoria Sindigraf-DF',dep:rng('sind_dep',4)},
 {id:'natalia',k:'nat',name:'Natália Pinheiro',cat:'Odontologia domiciliar · Dentistas Home',bg:'#81342B',tags:['Design para redes'],cover:['nat_cover','nat_des_5'],
@@ -414,12 +424,14 @@ function vid(v){
   if(v[0][0]==='@') return `<figure class="reel"><img${v[0].startsWith('@ped')?' class="full"':''} src="${im(v[0].slice(1))}" alt="Quadro do vídeo ${v[1]}" loading="lazy"><figcaption>${v[1]}</figcaption></figure>`;
   return `<figure class="reel"><video src="vid/${v[0]}.mp4" poster="vid/${v[0]}.jpg" controls playsinline preload="none"></video><figcaption>${v[1]}<small>${v[2]}</small></figcaption></figure>`;
 }
+const brw=(img,label)=>`<div class="bbar"><i></i><i></i><i></i><span>${label}</span></div><img src="${im(img)}" alt="Página do site ${label}" loading="lazy">`;
 function render(i){
   const p=P[i],k=p.k;
   const ficha=`<dl class="ficha"><div><dt>Segmento</dt><dd>${p.seg}</dd></div><div><dt>Público</dt><dd>${p.pub}</dd></div><div><dt>Objetivo</dt><dd>${p.obj}</dd></div><div><dt>Entregáveis</dt><dd>${p.ent}</dd></div><div class="f"><dt>Serviços</dt><dd class="tags">${p.svc.map(s=>`<span class="tg">${s}</span>`).join('')}</dd></div></dl>`;
   let h=`<section class="chero ${p.lt?'lt':''}" style="background:${p.bg}"><div class="wrap"><div><div class="cn">${two(i)}</div><h2>${p.name}</h2><p class="tl">${p.tl}</p><p>${p.res}</p><p>${p.trab}</p></div>${ficha}</div></section><div class="wrap">`;
   if(p.stats) h+=`<section class="blk"><div class="bh"><h3>Perfil &amp; <em>resultados.</em></h3><span class="per">${p.per}</span></div><div class="res"><div class="phones">${[0,1].map(j=>`<div class="phone"><img src="${im(k+'_prof_'+j)}" alt="Perfil no Instagram" loading="lazy"></div>`).join('')}</div><div><div class="st">${p.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span><small>${s[2]}</small></div>`).join('')}</div><div class="shots">${[0,1,2].map(j=>`<img src="${im(k+'_res_'+j)}" alt="Print do painel do Instagram" loading="lazy">`).join('')}</div></div></div></section>`;
   if(p.vids) h+=`<section class="blk"><div class="bh"><h3>${p.vt}</h3><p>${p.vx}</p></div><div class="reels">${p.vids.map(vid).join('')}</div></section>`;
+  if(p.web) h+=`<section class="blk"><div class="bh"><h3>Site <em>institucional.</em></h3><p>Criação do site do sindicato, com a mesma linguagem visual das redes: proposta de valor clara, benefícios da associação e chamada para se associar em destaque. <a class="wlink" href="${p.web.url}" target="_blank" rel="noopener">${p.web.label} ↗</a></p></div><div class="webg"><div class="brw big">${brw(p.web.desk[0],p.web.label)}</div><div class="mobs">${p.web.mob.map(m=>`<div class="phone"><img src="${im(m)}" alt="Site no celular" loading="lazy"></div>`).join('')}</div></div><div class="webrow">${p.web.desk.slice(1).map(d=>`<div class="brw">${brw(d,p.web.label)}</div>`).join('')}</div></section>`;
   if(p.shots) h+=`<section class="blk"><div class="bh"><h3>Resultados.</h3><p>Prints do Instagram do artista com o alcance e o engajamento dos Reels editados.</p></div><div class="rshots">${p.shots.map(r=>`<figure><img src="${im(r[0])}" alt="Print de resultado no Instagram: ${r[1]}" loading="lazy"><figcaption>${r[1]}<small>${r[2]}</small></figcaption></figure>`).join('')}</div></section>`;
   if(p.pk) h+=`<section class="blk pk"><div class="pkimg"><img src="${im(p.pk.img)}" alt="Press kit de ${p.name}" loading="lazy"></div><div><div class="eb">Press kit</div><h3>Um cartão de visitas <em>para o artista.</em></h3><p class="pkt">Press kit vertical com a identidade visual do ${p.name.split(' ')[0]}: foto em destaque, tipografia de impacto e acesso direto às plataformas, pronto para enviar a casas de show, produtores e imprensa.</p><div class="pkl">${p.pk.links.map(l=>`<a class="btn" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></div></section>`;
   if(p.gal||p.carr) h+=`<section class="blk"><div class="bh"><h3>${p.gt||'Design para <em>redes.</em>'}</h3><p>${p.gx||''}</p></div>${p.gal?`<div class="gal">${p.gal.map(g=>`<img src="${im(g)}" alt="Arte para redes sociais — ${p.name}" loading="lazy">`).join('')}</div>`:''}${(p.carr||[]).map(c=>`<div class="carr"><h4>${c[0]}</h4><p>${c[1]}</p><div class="row">${c[2].map(g=>`<img src="${im(g)}" alt="Lâmina do carrossel" loading="lazy">`).join('')}</div></div>`).join('')}</section>`;
