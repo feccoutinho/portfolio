@@ -306,7 +306,7 @@ dialog.case::backdrop{background:rgba(29,21,19,.6)}
 .carr p{color:var(--mut);font-size:14.5px;margin:4px 0 14px}
 .carr .row{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
 .carr .row img{flex:0 0 min(230px,60vw);scroll-snap-align:start;border-radius:6px;cursor:zoom-in;aspect-ratio:4/5;object-fit:cover}
-.mocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:32px;align-items:start}
+.mocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:24px;margin:0 auto 32px;max-width:640px;align-items:start}
 .mocks img{width:100%;border-radius:18px;box-shadow:0 22px 50px rgba(29,21,19,.2);cursor:zoom-in}
 .webg{display:block}
 .webr{display:block}
@@ -395,7 +395,7 @@ const P=[
  per:'11/09 → 10/12',stats:[['45.192','visualizações','no período'],['10.592','visualizações','nos últimos 30 dias'],['1.603','seguidores','+2,9% no período'],['+43','seguidores líquidos','novos empresários do setor']],
  vt:'Edição de <em>vídeos.</em>',vx:'Animações com personagem em IA, cobertura de eventos e vídeos explicativos que aproximam o sindicato do dia a dia da gráfica.',
  vids:[['sind3','Funciona a associação','Animação com IA'],['sind2','A maior feira','Cobertura de evento'],['sind1','Antes de investir','Vídeo explicativo']],
- web:{url:'https://sindigrafdf.com.br/',mock:['sind_web_mockup2','sind_web_mockup'],label:'sindigrafdf.com.br',desk:['sind_web_hero','sind_web_why_hi','sind_web_como_hi','sind_web_news_hi'],mob:['sind_web_m0','sind_web_m_pres']},
+ web:{url:'https://sindigrafdf.com.br/',mock:['sind_web_mockup2'],label:'sindigrafdf.com.br',desk:['sind_web_hero','sind_web_why_hi','sind_web_como_hi','sind_web_news_hi'],mob:['sind_web_m0','sind_web_m_pres']},
  carr:[['Na sua gráfica existe alguém que "não pode tirar férias"?','Carrossel educativo · 6 lâminas · deslize para ver todas',rng('sind_car',6)]],
  gt:'Institucional, mas <em>nada</em> burocrático.',gx:'Vermelho da marca, imagens do universo gráfico e manchetes provocativas que falam a língua do empresário.',gal:['sind_g_ferias','sind_g_vende','sind_g_classificados','sind_g_dinheiro2','sind_des_4','sind_g_cargos','sind_g_coisas','sind_g_fiel'],
  q:'Que conteúdo relevante! Que qualidade de informação! Está extremamente resumido em assuntos que são tratados em dias de curso.',qb:'Diretoria Sindigraf-DF',dep:rng('sind_dep',4)},
