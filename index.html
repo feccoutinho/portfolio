@@ -497,9 +497,11 @@ dlg.addEventListener('keydown',e=>{if(lb.classList.contains('on'))return;if(e.ke
 const all=$('#all');let flt='Todos';
 const TC={};P.forEach(p=>p.tags.forEach(t=>TC[t]=(TC[t]||0)+1));
 const WEB=p=>!!p.web||p.tags.some(t=>/^(site|web ?design)$/i.test(t));
-const TAGS=['Todos',...Object.keys(TC).filter(t=>TC[t]>1),'Webdesign'];
+const VID=p=>!!(p.vids&&p.vids.length)||p.tags.some(t=>/v[ií]deo|edi[cç][aã]o/i.test(t));
+const SPEC={'Edição de vídeo':VID,'Webdesign':WEB};
+const TAGS=['Todos',...Object.keys(TC).filter(t=>TC[t]>1&&!/v[ií]deo|edi[cç][aã]o/i.test(t)),...Object.keys(SPEC)];
 function drawAll(){
-  const L=P.map((p,i)=>[p,i]).filter(([p])=>flt==='Todos'||(flt==='Webdesign'?WEB(p):p.tags.includes(flt)));
+  const L=P.map((p,i)=>[p,i]).filter(([p])=>flt==='Todos'||(SPEC[flt]?SPEC[flt](p):p.tags.includes(flt)));
   $('#flt').innerHTML=TAGS.map(t=>`<button aria-pressed="${t===flt}">${t}</button>`).join('');
   $('#acnt').textContent=L.length+(L.length===1?' projeto':' projetos');
   $('#acards').innerHTML=L.map(([p,i])=>card(p,i)).join('');
