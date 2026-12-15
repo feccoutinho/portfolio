@@ -535,10 +535,10 @@ lb.onclick=()=>lb.classList.remove('on');
 dlg.addEventListener('keydown',e=>{if(lb.classList.contains('on'))return;if(e.key==='ArrowRight'&&e.target.tagName!=='VIDEO')open(cur+1);if(e.key==='ArrowLeft'&&e.target.tagName!=='VIDEO')open(cur-1)});
 const all=$('#all');let flt='Todos';
 const TC={};P.forEach(p=>p.tags.forEach(t=>TC[t]=(TC[t]||0)+1));
-const WEB=p=>!!p.web||p.tags.some(t=>/^(site|web ?design)$/i.test(t));
+const WEB=p=>!!p.web||p.tags.some(t=>/web ?design|site|landing/i.test(t));
 const VID=p=>!!(p.vids&&p.vids.length)||p.tags.some(t=>/v[ií]deo|edi[cç][aã]o/i.test(t));
 const SPEC={'Edição de vídeo':VID,'Webdesign':WEB};
-const TAGS=['Todos',...Object.keys(TC).filter(t=>TC[t]>1&&!/v[ií]deo|edi[cç][aã]o/i.test(t)),...Object.keys(SPEC)];
+const TAGS=['Todos',...Object.keys(TC).filter(t=>TC[t]>1&&!/v[ií]deo|edi[cç][aã]o|web ?design|site|ux|landing/i.test(t)),...Object.keys(SPEC)];
 function drawAll(){
   const L=P.map((p,i)=>[p,i]).filter(([p])=>flt==='Todos'||(SPEC[flt]?SPEC[flt](p):p.tags.includes(flt)));
   $('#flt').innerHTML=TAGS.map(t=>`<button aria-pressed="${t===flt}">${t}</button>`).join('');
