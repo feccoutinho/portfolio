@@ -170,12 +170,11 @@ a{color:inherit}
 .side li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .side ul li:last-child{border:0}
 .vm{border-top:1px solid var(--line)}
-.vm summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:600;font-size:14.5px;color:var(--wine-t)}
-.vm summary::-webkit-details-marker{display:none}
-.vm summary i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transition:transform .3s}
-.vm[open] summary i{transform:rotate(45deg)}
-.vm .c,.vm[open] .o{display:none}.vm[open] .c{display:inline}
-.vm[open]>ul:first-of-type{margin-top:-4px}
+.vmt{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:4px;font-weight:600;font-size:14.5px;color:var(--wine-t)}
+.vmt:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.vmt i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transition:transform .3s}
+.vmt[aria-expanded=true] i{transform:rotate(45deg)}
+.vmb .more{margin-bottom:6px}
 .side .more{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:18px;color:var(--mut);margin-top:14px}
 .side li span:last-child{color:var(--mut);text-align:right}
 @media(max-width:860px){.about{grid-template-columns:1fr}}
@@ -195,7 +194,7 @@ a{color:inherit}
   <figure class="me"><img src="img/fernanda.jpg" alt="Fernanda Coutinho, social media e designer" loading="lazy"><figcaption>Fernanda Coutinho · <em>desde 2017</em></figcaption></figure>
   <aside class="side" style="background:var(--bg)">
     <h3>Algumas empresas que eu já trabalhei</h3>
-    <h4>Empresas e marcas</h4><ul><li><span>Sindigraf-DF</span><span>Indústria gráfica</span></li><li><span>Brasclean</span><span>Limpeza profissional</span></li><li><span>Athalaia Gráfica Editorial</span><span>Gráfica e editorial</span></li><li><span>Home Mechanic</span><span>Oficina automotiva</span></li><li><span>Corda School</span><span>Educação</span></li></ul><details class="vm"><summary><span class="o">Veja mais</span><span class="c">Ver menos</span><i>+</i></summary><ul><li><span>Dentistas Home</span><span>Odontologia</span></li><li><span>Botafogo Academy, Academia de Futebol do Galo e Genesis Training</span><span>Educação esportiva</span></li></ul><h4>Profissionais e marcas pessoais</h4><ul><li><span>Doró Mendonça</span><span>Imagem e styling</span></li><li><span>Pedro Menezes</span><span>Música</span></li><li><span>Dra. Natália Pinheiro</span><span>Saúde</span></li><li><span>Francisco Terapias</span><span>Terapias integrativas</span></li></ul><p class="more">Dentre outras.</p></details>
+    <h4>Empresas e marcas</h4><ul><li><span>Sindigraf-DF</span><span>Indústria gráfica</span></li><li><span>Brasclean</span><span>Limpeza profissional</span></li><li><span>Athalaia Gráfica Editorial</span><span>Gráfica e editorial</span></li><li><span>Home Mechanic</span><span>Oficina automotiva</span></li><li><span>Corda School</span><span>Educação</span></li></ul><div class="vm"><div class="vmb" id="vmb" hidden><ul><li><span>Dentistas Home</span><span>Odontologia</span></li><li><span>Botafogo Academy, Academia de Futebol do Galo e Genesis Training</span><span>Educação esportiva</span></li></ul><h4>Profissionais e marcas pessoais</h4><ul><li><span>Doró Mendonça</span><span>Imagem e styling</span></li><li><span>Pedro Menezes</span><span>Música</span></li><li><span>Dra. Natália Pinheiro</span><span>Saúde</span></li><li><span>Francisco Terapias</span><span>Terapias integrativas</span></li></ul><p class="more">Dentre outras.</p></div><button class="vmt" id="vmt" aria-expanded="false" aria-controls="vmb"><span>Veja mais</span><i>+</i></button></div>
   </aside>
   </div>
 </div></section>
@@ -425,6 +424,8 @@ const fit=n=>n.startsWith('ped_prod')?' class="fit"':'';
 $('#cards').innerHTML=P.map((p,i)=>`<button class="card" data-i="${i}" aria-label="Abrir case ${p.name}">
 <div class="ph"><img src="${im(p.cover[0])}"${fit(p.cover[0])} alt="" loading="lazy"><img src="${im(p.cover[1])}"${fit(p.cover[1])} alt="" loading="lazy"><span class="num">${two(i)}</span><span class="arr">↗</span></div>
 <h3>${p.name}</h3><div class="cat">${p.cat}</div><div class="tags">${p.tags.map(t=>`<span class="tg">${t}</span>`).join('')}</div></button>`).join('');
+const vmt=$('#vmt'),vmb=$('#vmb');
+vmt.onclick=()=>{const o=vmb.hidden;vmb.hidden=!o;vmt.setAttribute('aria-expanded',o);vmt.querySelector('span').textContent=o?'Ver menos':'Veja mais';if(!o)vmt.closest('aside').scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('#svc').innerHTML=SVC.map((s,i)=>`<div><span class="n">${two(i)}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 $('#qs').innerHTML=P.map(p=>`<figure class="q"><div class="m">“</div><blockquote>${p.q}</blockquote><cite>${p.qb} · ${p.name}</cite></figure>`).join('');
 const qs=$('#qs');
