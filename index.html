@@ -43,13 +43,17 @@ a{color:inherit}
 .logo i{color:var(--rose);font-style:normal}
 .nav nav{display:flex;gap:26px;font-size:14.5px;font-weight:500}
 .nav nav a{text-decoration:none;opacity:.8}.nav nav a:hover{opacity:1;color:var(--wine-t)}
+.dd{position:relative}.dd>a span{font-size:10px;margin-left:2px}
+.ddm{position:absolute;top:100%;left:-14px;padding-top:12px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.2s}
+.ddm a{display:block;white-space:nowrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 16px;box-shadow:0 14px 30px rgba(29,21,19,.14);opacity:1!important}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:none}
 .nav .btn{min-height:42px;padding:0 18px;font-size:14px}
 @media(max-width:820px){.nav nav{display:none}}
 @media(max-width:420px){.nav .btn{padding:0 14px;font-size:13px}}
 </style>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#topo">fernanda<i>.</i></a>
-  <nav aria-label="Seções"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#depoimentos">Depoimentos</a></nav>
+  <nav aria-label="Seções"><div class="dd"><a href="#projetos">Projetos <span aria-hidden="true">▾</span></a><div class="ddm"><a href="#todos-os-projetos">Todos os projetos</a></div></div><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#depoimentos">Depoimentos</a></nav>
   <a class="btn fill" href="https://wa.me/5561982665992?text=Ol%C3%A1%2C%20Fernanda%21%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Vamos conversar ↗</a>
 </div></header>
 
