@@ -91,7 +91,7 @@ a{color:inherit}
 <style>
 .strip{background:var(--wine);color:var(--cream);overflow:hidden;white-space:nowrap;padding:20px 0}
 .strip div{display:inline-flex;animation:mq 34s linear infinite;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.01em}
-.strip span{padding:0 22px}.strip i{font-style:normal;color:var(--rose)}
+.strip span{padding:0 22px}.strip i{font-style:normal;color:var(--rose);display:inline-flex;align-items:center}.strip i svg{width:.8em;height:.8em;display:block}
 @keyframes mq{to{transform:translateX(-50%)}}
 </style>
 <div class="strip" aria-label="Social Media, Planejamento estratégico, Copywriting, Design, Edição de vídeo, Web design"><div id="mq"></div></div>
@@ -418,7 +418,8 @@ const KW=['Social Media','Planejamento estratégico','Copywriting','Design','Edi
 const $=s=>document.querySelector(s);
 const two=i=>String(i+1).padStart(2,'0');
 
-const kw=KW.map(k=>`<span>${k}</span><i>✳</i>`).join('');
+const AST='<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3 5.3 18.7"/></g></svg>';
+const kw=KW.map(k=>`<span>${k}</span><i>${AST}</i>`).join('');
 $('#mq').innerHTML=kw+kw+kw+kw;
 const fit=n=>n.startsWith('ped_prod')?' class="fit"':'';
 $('#cards').innerHTML=P.map((p,i)=>`<button class="card" data-i="${i}" aria-label="Abrir case ${p.name}">
