@@ -469,7 +469,7 @@ const kw=KW.map(k=>`<span>${k}</span><i>${AST}</i>`).join('');
 $('#mq').innerHTML=kw+kw+kw+kw;
 const fit=n=>n.startsWith('ped_prod')?' class="fit"':'';
 const card=(p,i)=>`<button class="card" data-i="${i}" aria-label="Abrir case ${p.name}">
-<div class="ph"><img src="${im(p.cover[0])}"${fit(p.cover[0])} alt="" loading="lazy"><img src="${im(p.cover[1])}"${fit(p.cover[1])} alt="" loading="lazy"><span class="num">${two(i)}</span><span class="arr">↗</span></div>
+<div class="ph"><img src="${im(p.cover[0])}"${fit(p.cover[0])} alt="" loading="lazy"><img src="${im(p.cover[1])}"${fit(p.cover[1])} alt="" loading="lazy"><span class="arr">↗</span></div>
 <h3>${p.name}</h3><div class="cat">${p.cat}</div><div class="tags">${p.tags.map(t=>`<span class="tg">${t}</span>`).join('')}</div></button>`;
 $('#cards').innerHTML=P.map((p,i)=>p.home===false?'':card(p,i)).filter(Boolean).slice(0,6).join('');
 const vmt=$('#vmt'),vmb=$('#vmb');
