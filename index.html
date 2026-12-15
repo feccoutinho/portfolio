@@ -117,10 +117,19 @@ a{color:inherit}
 .tg{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;border:1px solid var(--line)}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}}
+.allbtn{display:flex;justify-content:center;margin-top:48px}
+.alld .ahead{padding:clamp(40px,6vw,72px) 0 28px}
+.alld .ahead p{color:var(--mut);max-width:560px;margin-top:16px}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.flt button{font:600 14px Inter;padding:9px 16px;border-radius:99px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+.alld .cards{padding-bottom:80px}
+.alld .cnt{font-size:14px;color:var(--mut);margin:-20px 0 28px}
 </style>
 <section class="sec" id="projetos"><div class="wrap">
   <div class="shead"><div><div class="eb">01 / Trabalhos</div><h2 class="h2">Projetos <em>selecionados.</em></h2></div><p>Seis marcas, segmentos bem diferentes e o mesmo cuidado: entender o negócio antes de criar o primeiro post. <strong>Clique em um projeto para ver o case completo.</strong></p></div>
   <div class="cards" id="cards"></div>
+  <div class="allbtn"><a class="btn fill" href="#todos-os-projetos">Todos os projetos →</a></div>
 </div></section>
 
 <style>
@@ -344,6 +353,11 @@ dialog.case::backdrop{background:rgba(29,21,19,.6)}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(15,10,9,.92);display:none;place-items:center;padding:24px;cursor:zoom-out}
 .lb.on{display:grid}.lb img{max-height:92vh;max-width:92vw;border-radius:8px}
 </style>
+<dialog class="case alld" id="all" aria-label="Todos os projetos">
+  <div class="cbar"><button class="ib home" id="ahome">← Voltar ao início</button><span class="crumb">Início / <b>Todos os projetos</b></span><button class="ib" id="aclose" aria-label="Fechar">✕</button></div>
+  <div class="wrap"><div class="ahead"><div class="eb">Portfólio</div><h2 class="h2">Todos os <em>projetos.</em></h2><p>Todos os trabalhos que já desenvolvi, em um só lugar. Filtre por serviço ou <strong>clique em um projeto para ver o case completo.</strong></p></div>
+  <div class="flt" id="flt"></div><p class="cnt" id="acnt"></p><div class="cards" id="acards"></div></div>
+</dialog>
 <dialog class="case" id="case" aria-label="Case do projeto">
   <div class="cbar"><button class="ib home" id="chome">← Voltar ao início</button><span class="crumb">Início / Projetos / <b id="ct"></b></span><button class="ib" id="cprev" aria-label="Projeto anterior">←</button><button class="ib" id="cnext" aria-label="Próximo projeto">→</button><button class="ib" id="cclose" aria-label="Fechar e voltar aos projetos">✕</button></div>
   <div id="cbody"></div>
@@ -426,9 +440,10 @@ const AST='<svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="currentColor" 
 const kw=KW.map(k=>`<span>${k}</span><i>${AST}</i>`).join('');
 $('#mq').innerHTML=kw+kw+kw+kw;
 const fit=n=>n.startsWith('ped_prod')?' class="fit"':'';
-$('#cards').innerHTML=P.map((p,i)=>`<button class="card" data-i="${i}" aria-label="Abrir case ${p.name}">
+const card=(p,i)=>`<button class="card" data-i="${i}" aria-label="Abrir case ${p.name}">
 <div class="ph"><img src="${im(p.cover[0])}"${fit(p.cover[0])} alt="" loading="lazy"><img src="${im(p.cover[1])}"${fit(p.cover[1])} alt="" loading="lazy"><span class="num">${two(i)}</span><span class="arr">↗</span></div>
-<h3>${p.name}</h3><div class="cat">${p.cat}</div><div class="tags">${p.tags.map(t=>`<span class="tg">${t}</span>`).join('')}</div></button>`).join('');
+<h3>${p.name}</h3><div class="cat">${p.cat}</div><div class="tags">${p.tags.map(t=>`<span class="tg">${t}</span>`).join('')}</div></button>`;
+$('#cards').innerHTML=P.map((p,i)=>p.home===false?'':card(p,i)).filter(Boolean).slice(0,6).join('');
 const vmt=$('#vmt'),vmb=$('#vmb');
 vmt.onclick=()=>{const o=vmb.hidden;vmb.hidden=!o;vmt.setAttribute('aria-expanded',o);vmt.querySelector('span').textContent=o?'Ver menos':'Veja mais';if(!o)vmt.closest('aside').scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('#svc').innerHTML=SVC.map((s,i)=>`<div><span class="n">${two(i)}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
@@ -464,10 +479,10 @@ function open(i,push=true){
   dlg.scrollTop=0;
   if(push) history.replaceState(null,'','#'+P[cur].id);
 }
-function close(){dlg.querySelectorAll('video').forEach(v=>v.pause());dlg.close();history.replaceState(null,'','#projetos');}
+function close(){dlg.querySelectorAll('video').forEach(v=>v.pause());dlg.close();history.replaceState(null,'',$('#all').open?'#todos-os-projetos':'#projetos');}
 $('#cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
-function home(){close();history.replaceState(null,'','#topo');scrollTo({top:0,behavior:'smooth'})}
-function toProjects(){close();document.getElementById('projetos').scrollIntoView({behavior:'smooth'})}
+function home(){close();if($('#all').open)$('#all').close();history.replaceState(null,'','#topo');scrollTo({top:0,behavior:'smooth'})}
+function toProjects(){close();openAll()}
 $('#chome').onclick=home;$('#cclose').onclick=close;$('#cprev').onclick=()=>open(cur-1);$('#cnext').onclick=()=>open(cur+1);
 dlg.addEventListener('cancel',e=>{e.preventDefault();if($('#lb').classList.contains('on'))$('#lb').classList.remove('on');else close()});
 const lb=$('#lb');
@@ -479,7 +494,23 @@ body.addEventListener('click',e=>{
 });
 lb.onclick=()=>lb.classList.remove('on');
 dlg.addEventListener('keydown',e=>{if(lb.classList.contains('on'))return;if(e.key==='ArrowRight'&&e.target.tagName!=='VIDEO')open(cur+1);if(e.key==='ArrowLeft'&&e.target.tagName!=='VIDEO')open(cur-1)});
-function fromHash(){const id=location.hash.slice(1);const i=P.findIndex(p=>p.id===id);if(i>=0)open(i,false)}
+const all=$('#all');let flt='Todos';
+const TC={};P.forEach(p=>p.tags.forEach(t=>TC[t]=(TC[t]||0)+1));
+const TAGS=['Todos',...Object.keys(TC).filter(t=>TC[t]>1)];
+function drawAll(){
+  const L=P.map((p,i)=>[p,i]).filter(([p])=>flt==='Todos'||p.tags.includes(flt));
+  $('#flt').innerHTML=TAGS.map(t=>`<button aria-pressed="${t===flt}">${t}</button>`).join('');
+  $('#acnt').textContent=L.length+(L.length===1?' projeto':' projetos');
+  $('#acards').innerHTML=L.map(([p,i])=>card(p,i)).join('');
+}
+$('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.textContent;drawAll()}});
+$('#acards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(+c.dataset.i)});
+function openAll(push=true){drawAll();if(!all.open)all.showModal();all.scrollTop=0;if(push)history.replaceState(null,'','#todos-os-projetos')}
+function closeAll(){all.close();history.replaceState(null,'','#projetos')}
+$('#aclose').onclick=closeAll;$('#ahome').onclick=()=>{closeAll();home()};
+all.addEventListener('cancel',e=>{e.preventDefault();closeAll()});
+document.querySelector('.allbtn a').addEventListener('click',e=>{e.preventDefault();openAll()});
+function fromHash(){const id=location.hash.slice(1);if(id==='todos-os-projetos'){openAll(false);return}const i=P.findIndex(p=>p.id===id);if(i>=0)open(i,false)}
 addEventListener('hashchange',fromHash);fromHash();
 }
 </script>
